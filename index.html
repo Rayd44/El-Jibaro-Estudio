@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El Jíbaro Estudio</title><style>body{font:16px system-ui;background:#f2e1bf;color:#242620;max-width:850px;margin:auto;padding:16px}section{background:#fff;padding:15px;border-radius:12px;margin:12px 0}button,input{font:inherit;padding:8px;max-width:95%}button{margin:3px;border:1px solid #aaa;border-radius:8px;background:white}canvas{width:100%;touch-action:none;display:block}label{display:block;margin:12px 0}input[type=range]{width:95%}h1{margin-bottom:0}body{background:#f5f1e8}section{box-shadow:0 2px 12px #0001}button{min-height:44px;touch-action:manipulation}button:active{background:#c99a45}button:disabled{opacity:.5}select,input{touch-action:manipulation}#view{background:#222;border-radius:8px}#export,#auto{background:#4d6140;color:white}#info{font-size:14px}select{font:inherit;max-width:100%}button.selected{background:#4d6140!important;color:white!important;outline:2px solid #c99a45}#notice{position:sticky;top:0;background:#242620;color:white;padding:10px;border-radius:8px}#levels{display:flex;flex-wrap:wrap}button{color:#242620}#view{max-height:32vh;width:100%;object-fit:contain}section{padding:10px;margin:6px 0}label{margin:6px 0}#notice{position:static;font-size:12px;padding:6px}#swatches{display:flex;overflow-x:auto}#swatches button{flex-shrink:0}#editorTools{display:flex;flex-wrap:wrap;gap:3px}#exportBar{position:sticky;bottom:0;background:#f5f1e8;padding:6px;z-index:5;box-shadow:0 -2px 8px #0002}details summary{cursor:pointer;padding:8px;font-weight:600}#qualityTools{display:flex;gap:6px}#qualityTools button{flex:1;margin:2px 0}.microGuide{font-size:.83rem;margin:7px 3px;color:#4d6140}button[hidden],select[hidden]{display:none!important}#sheet-presets{display:flex;gap:8px;margin:12px 0}#sheet-presets button{box-sizing:border-box;margin:0;flex:1;min-width:0;min-height:44px;white-space:nowrap}#sheet-presets button[aria-pressed=true]{background:#4d6140;color:white;border-color:#4d6140;font-weight:700}#sheet-custom{margin:8px 0}#sheet-tools{margin:10px 0;padding:8px;background:#f7f3eb;border-radius:8px}#sheet-tools select,#sheet-tools button{font:inherit;min-height:44px}#sheet-tools label,#sheet-tools p{margin:4px 0}#sheet-move button{min-width:44px;margin:3px 2px}#sheet-actions{display:flex;flex-wrap:wrap;gap:2px}#projectstatus{display:inline-block;margin:0 4px}#items label{display:inline-block;margin:4px 4px 2px 0}#items input{width:66px}#items .sheetrow{border-top:1px solid #ddd;padding:7px 0}#sheetview{cursor:grab}#sheetview:active{cursor:grabbing}</style><h1>EL JÍBARO ESTUDIO</h1><small>Beta 0.22</small><br>De tu imaginación al estampado.<section id="projectbar"><button type="button" id="projectsave">Guardar trabajo</button><small id="projectstatus" role="status"></small><p class="microGuide">Vuelve en el mismo navegador. No se sincroniza entre equipos; conserva tus PNG de respaldo.</p></section><section><label for="file">Cargar archivo (PNG, JPG o WebP)</label><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif,image/*" style="display:block;width:100%;min-height:44px"><p>Original ↔ Resultado</p><p id="notice" role="status">Carga una imagen para comenzar.</p><canvas id="view" width="480" height="360"></canvas><input id="split" type="range" min="0" max="100" value="50" aria-label="Comparar original y resultado"><div id="qualityTools"><button id="clean" aria-pressed="false">Limpiar bordes</button><button id="sharp" aria-pressed="false">Mejorar detalle</button></div><p class="microGuide">Compara con el original en la barra. El detalle se refuerza sin reconstruir la imagen.</p><button id="plus">+</button><button id="minus">−</button><button id="real">100%</button><button id="fit">Encajar</button><button id="detail">400% DTF</button><button id="checker">Ver transparencia</button><details><summary>Color de camiseta y transparencia</summary><label>Color de camiseta <input type="color" id="fabric" value="#222222"></label><div id="swatches"></div><label>Color exacto (HEX) <input id="hex" value="#222222" maxlength="7" pattern="#[0-9a-fA-F]{6}"></label></details><p id="resolution" class="microGuide" aria-live="polite"></p><button id="ai" type="button" aria-pressed="false" disabled>Ampliar y mejorar nitidez</button><p id="info"></p></section><section><div id="editorTools"><button id="auto">Eliminar fondo</button><button id="bg">Eliminar color</button><button id="reset">Restaurar</button></div><details><summary>Semitonos</summary><label>Semitonos <select id="mode"><option value="none">Ninguno</option><option value="all">Toda la imagen</option><option value="pick">Color selectivo</option></select><input type="color" id="target" value="#cc3333"><button id="pick">Tocar color</button></label><label>Semitonos: intensidad</label><div id="levels"><button data-level="0">Sin efecto</button><button data-level="20">Suave</button><button data-level="40">Medio</button><button data-level="60">Fuerte</button></div><input id="amount" type="hidden" value="0"></details></section><section><label>Ancho (pulgadas) <input id="wide" type="number" min="0.1" max="40" step="0.1" disabled></label><label>Altura (pulgadas) <input id="inch" type="number" min="0.1" max="30" step="0.1" value="23"></label><small>Proporciones originales protegidas · 300 DPI</small><label>Exportación <select id="preset"><option value="dtf">DTF · 300 DPI</option><option value="canva">Canva · PNG tamaño completo</option></select></label><div id="exportBar"><button id="export">Preparar PNG</button><button id="share" disabled>Guardar / compartir</button><p id="links"></p></div><button id="gang">Añadir diseño a yarda</button><p id="status">Carga una imagen PNG o JPG.</p></section><section id="sheet"><details><summary>Montar yarda DTF</summary><div id="sheet-presets" role="group" aria-label="Tamaño de la yarda"><button type="button" id="sheet36" aria-pressed="true">22.5″ × 36″</button><button type="button" id="sheet72" aria-pressed="false">22.5″ × 72″</button></div><details id="sheet-custom"><summary>Medida personalizada</summary><label>Ancho × alto (pulgadas)<input id="sw" type="number" value="22.5" min="1" max="30" step=".5" aria-label="Ancho de la yarda"><input id="sh" type="number" value="36" min="1" max="72" aria-label="Alto de la yarda"></label></details><label for="extra">Añadir imágenes a la yarda</label><input id="extra" type="file" accept="image/*" multiple><p class="microGuide">El PNG conserva su medida si incluye resolución; si no, se calcula a 300 DPI. Puedes ajustar el alto.</p><p id="sheetfeedback" role="status"></p><div id="sheet-tools"><label for="sheetpick">Diseño seleccionado</label><select id="sheetpick" disabled><option value="">Toca un diseño</option></select> <div id="sheet-actions"><button id="sheetrotate" type="button" disabled>Girar 90°</button><button id="sheetcopy" type="button" disabled>Duplicar</button><button id="sheetundo" type="button" disabled>Deshacer</button></div><div id="sheet-move" role="group" aria-label="Mover el diseño"><button type="button" aria-label="Mover a la izquierda" disabled>←</button><button type="button" aria-label="Mover arriba" disabled>↑</button><button type="button" aria-label="Mover abajo" disabled>↓</button><button type="button" aria-label="Mover a la derecha" disabled>→</button></div><p>Toca y arrastra un diseño en la yarda para cambiarlo de lugar.</p></div><canvas id="sheetview" width="360" height="576" aria-label="Vista de la yarda"></canvas><p class="microGuide" id="sheetmeasure"></p><div id="items"></div><p class="microGuide">Si un diseño ya está en la yarda, cambia su ancho o alto aquí. Editar el original no modifica esa copia.</p><button id="pack">Organizar automáticamente</button><button id="sheetout">Exportar yarda PNG</button><p id="sheetstatus"></p><div id="sheetlink"></div></details></section><script>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El Jíbaro Estudio</title><style>body{font:16px system-ui;background:#f2e1bf;color:#242620;max-width:850px;margin:auto;padding:16px}section{background:#fff;padding:15px;border-radius:12px;margin:12px 0}button,input{font:inherit;padding:8px;max-width:95%}button{margin:3px;border:1px solid #aaa;border-radius:8px;background:white}canvas{width:100%;touch-action:none;display:block}label{display:block;margin:12px 0}input[type=range]{width:95%}h1{margin-bottom:0}body{background:#f5f1e8}section{box-shadow:0 2px 12px #0001}button{min-height:44px;touch-action:manipulation}button:active{background:#c99a45}button:disabled{opacity:.5}select,input{touch-action:manipulation}#view{background:#222;border-radius:8px}#export,#auto{background:#4d6140;color:white}#info{font-size:14px}select{font:inherit;max-width:100%}button.selected{background:#4d6140!important;color:white!important;outline:2px solid #c99a45}#notice{position:sticky;top:0;background:#242620;color:white;padding:10px;border-radius:8px}#levels{display:flex;flex-wrap:wrap}button{color:#242620}#view{max-height:32vh;width:100%;object-fit:contain}section{padding:10px;margin:6px 0}label{margin:6px 0}#notice{position:static;font-size:12px;padding:6px}#swatches{display:flex;overflow-x:auto}#swatches button{flex-shrink:0}#editorTools{display:flex;flex-wrap:wrap;gap:3px}#exportBar{position:sticky;bottom:0;background:#f5f1e8;padding:6px;z-index:5;box-shadow:0 -2px 8px #0002}details summary{cursor:pointer;padding:8px;font-weight:600}#qualityTools{display:flex;gap:6px}#qualityTools button{flex:1;margin:2px 0}.microGuide{font-size:.83rem;margin:7px 3px;color:#4d6140}button[hidden],select[hidden]{display:none!important}#sheet-presets{display:flex;gap:8px;margin:12px 0}#sheet-presets button{box-sizing:border-box;margin:0;flex:1;min-width:0;min-height:44px;white-space:nowrap}#sheet-presets button[aria-pressed=true]{background:#4d6140;color:white;border-color:#4d6140;font-weight:700}#sheet-custom{margin:8px 0}#sheet-tools{margin:10px 0;padding:8px;background:#f7f3eb;border-radius:8px}#sheet-tools select,#sheet-tools button{font:inherit;min-height:44px}#sheet-tools label,#sheet-tools p{margin:4px 0}#sheet-move button{min-width:44px;margin:3px 2px}#sheet-actions{display:flex;flex-wrap:wrap;gap:2px}#projectstatus{display:inline-block;margin:0 4px}#items label{display:inline-block;margin:4px 4px 2px 0}#items input{width:66px}#items .sheetrow{border-top:1px solid #ddd;padding:7px 0}#sheetview{cursor:grab}#sheetview:active{cursor:grabbing}</style><h1>EL JÍBARO ESTUDIO</h1><small>Beta 0.23</small><br>De tu imaginación al estampado.<section id="projectbar"><button type="button" id="projectsave">Guardar trabajo</button><small id="projectstatus" role="status"></small><p class="microGuide">El guardado automático solo sirve en este navegador.</p><details id="portable"><summary>Respaldar o abrir proyecto</summary><button type="button" id="backupmake">Preparar respaldo</button><button type="button" id="backupopen">Abrir proyecto</button><input type="file" hidden id="backupfile"><p id="backupstatus" role="status"></p><div id="backuplinks"></div><p class="microGuide">El archivo .jibaro conserva tus diseños, medidas y posiciones. El PNG es solo para imprimir.</p></details></section><section><label for="file">Cargar archivo (PNG, JPG o WebP)</label><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif,image/*" style="display:block;width:100%;min-height:44px"><p>Original ↔ Resultado</p><p id="notice" role="status">Carga una imagen para comenzar.</p><canvas id="view" width="480" height="360"></canvas><input id="split" type="range" min="0" max="100" value="50" aria-label="Comparar original y resultado"><div id="qualityTools"><button id="clean" aria-pressed="false">Limpiar bordes</button><button id="sharp" aria-pressed="false">Mejorar detalle</button></div><p class="microGuide">Compara con el original en la barra. El detalle se refuerza sin reconstruir la imagen.</p><button id="plus">+</button><button id="minus">−</button><button id="real">100%</button><button id="fit">Encajar</button><button id="detail">400% DTF</button><button id="checker">Ver transparencia</button><details><summary>Color de camiseta y transparencia</summary><label>Color de camiseta <input type="color" id="fabric" value="#222222"></label><div id="swatches"></div><label>Color exacto (HEX) <input id="hex" value="#222222" maxlength="7" pattern="#[0-9a-fA-F]{6}"></label></details><p id="resolution" class="microGuide" aria-live="polite"></p><button id="ai" type="button" aria-pressed="false" disabled>Ampliar y mejorar nitidez</button><p id="info"></p></section><section><div id="editorTools"><button id="auto">Eliminar fondo</button><button id="bg">Eliminar color</button><button id="reset">Restaurar</button></div><details><summary>Semitonos</summary><label>Semitonos <select id="mode"><option value="none">Ninguno</option><option value="all">Toda la imagen</option><option value="pick">Color selectivo</option></select><input type="color" id="target" value="#cc3333"><button id="pick">Tocar color</button></label><label>Semitonos: intensidad</label><div id="levels"><button data-level="0">Sin efecto</button><button data-level="20">Suave</button><button data-level="40">Medio</button><button data-level="60">Fuerte</button></div><input id="amount" type="hidden" value="0"></details></section><section><label>Ancho (pulgadas) <input id="wide" type="number" min="0.1" max="40" step="0.1" disabled></label><label>Altura (pulgadas) <input id="inch" type="number" min="0.1" max="30" step="0.1" value="23"></label><small>Proporciones originales protegidas · 300 DPI</small><label>Exportación <select id="preset"><option value="dtf">DTF · 300 DPI</option><option value="canva">Canva · PNG tamaño completo</option></select></label><div id="exportBar"><button id="export">Preparar PNG</button><button id="share" disabled>Guardar / compartir</button><p id="links"></p></div><button id="gang">Añadir diseño a yarda</button><p id="status">Carga una imagen PNG o JPG.</p></section><section id="sheet"><details><summary>Montar yarda DTF</summary><div id="sheet-presets" role="group" aria-label="Tamaño de la yarda"><button type="button" id="sheet36" aria-pressed="true">22.5″ × 36″</button><button type="button" id="sheet72" aria-pressed="false">22.5″ × 72″</button></div><details id="sheet-custom"><summary>Medida personalizada</summary><label>Ancho × alto (pulgadas)<input id="sw" type="number" value="22.5" min="1" max="30" step=".5" aria-label="Ancho de la yarda"><input id="sh" type="number" value="36" min="1" max="72" aria-label="Alto de la yarda"></label></details><label for="extra">Añadir imágenes a la yarda</label><input id="extra" type="file" accept="image/*" multiple><p class="microGuide">El PNG conserva su medida si incluye resolución; si no, se calcula a 300 DPI. Puedes ajustar el alto.</p><p id="sheetfeedback" role="status"></p><div id="sheet-tools"><label for="sheetpick">Diseño seleccionado</label><select id="sheetpick" disabled><option value="">Toca un diseño</option></select> <div id="sheet-actions"><button id="sheetrotate" type="button" disabled>Girar 90°</button><button id="sheetcopy" type="button" disabled>Duplicar</button><button id="sheetundo" type="button" disabled>Deshacer</button></div><div id="sheet-move" role="group" aria-label="Mover el diseño"><button type="button" aria-label="Mover a la izquierda" disabled>←</button><button type="button" aria-label="Mover arriba" disabled>↑</button><button type="button" aria-label="Mover abajo" disabled>↓</button><button type="button" aria-label="Mover a la derecha" disabled>→</button></div><p>Toca y arrastra un diseño en la yarda para cambiarlo de lugar.</p></div><canvas id="sheetview" width="360" height="576" aria-label="Vista de la yarda"></canvas><p class="microGuide" id="sheetmeasure"></p><div id="items"></div><p class="microGuide">Si un diseño ya está en la yarda, cambia su ancho o alto aquí. Editar el original no modifica esa copia.</p><button id="pack">Organizar automáticamente</button><button id="sheetout">Exportar yarda PNG</button><p id="sheetstatus"></p><div id="sheetlink"></div></details></section><script>
 const $=s=>document.getElementById(s),c=$('view'),g=c.getContext('2d'),t=document.createElement('canvas');let upscaleResult=null;let original=null,check=false;let src=null,finished=null,z=1,x=0,y=0,bg=null,sharp=false,clean=false,pick='',ready=null,url=null,drag=null,busy=false;let rgb=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));function dims(){let h=Math.round(+$('inch').value*300);return [Math.round(h*src.width/src.height),h]}function filter(im,step=1,X=0,Y=0,settings=null){let a=im.data,b=new Uint8ClampedArray(a),w=im.width,h=im.height,mode=settings?settings.mode:$('mode').value,target=settings?settings.target:rgb($('target').value),amount=settings?settings.amount:+$('amount').value/100,bg=settings?settings.bg:windowBg();for(let j=0;j<h;j++)for(let k=0;k<w;k++){let i=(j*w+k)*4;if(!b[i+3])continue;if(bg&&Math.hypot(b[i]-bg[0],b[i+1]-bg[1],b[i+2]-bg[2])<38){a[i+3]=0;continue}if(mode!=='none'&&(mode==='all'||((b[i]-target[0])**2+(b[i+1]-target[1])**2+(b[i+2]-target[2])**2)<4225)){if(amount>0){let pitch=12,xx=k*step+X,yy=j*step+Y,co=.866025403784,si=.5,U=(xx*co+yy*si)/pitch,V=(-xx*si+yy*co)/pitch,row=Math.round(V/.8660254),col=Math.round(U-row*.5),dist=Infinity;for(let rr=row-1;rr<=row+1;rr++){let cc=Math.round(U-rr*.5);let du=U-cc-rr*.5,dv=V-rr*.8660254;dist=Math.min(dist,Math.hypot(du,dv)*pitch)}let radius=pitch*Math.sqrt(amount*.8660254/Math.PI);let coverage=step>pitch/2?1-amount:Math.max(0,Math.min(1,(dist-radius)/Math.max(1,step)+.5));a[i+3]=Math.round(a[i+3]*coverage)}}}}function windowBg(){return bg}function activeImage(){return upscaleResult||finished||src}
 const whiteFringe=(a,i)=>Math.min(a[i],a[i+1],a[i+2])>=212&&Math.max(a[i],a[i+1],a[i+2])-Math.min(a[i],a[i+1],a[i+2])<=28;
 const lum=(a,i)=>(a[i]*54+a[i+1]*183+a[i+2]*19)/256;
@@ -331,10 +331,7 @@ async function writeProject(){
    if(!knownAssets.has(entry.key)&&!entry.data)entry.data=encodeAsset(image).catch(e=>{entry.data=null;throw e});
    return entry.key;
   };
-  const snapshot={version:id(),fields:Object.fromEntries(saveFields.map(key=>[key,$(key).value])),
-   selected,check,sharp,clean,bg,original:ref(original),src:ref(src),finished:ref(finished),upscale:ref(upscaleResult),
-   sheetOpen:$('sheet').querySelector('details').open,
-   items:items.map(({img,preview,...a})=>({...a,img:ref(img),preview:ref(preview)})),assetKeys:[...wanted.keys()]};
+  const snapshot=projectSnapshot(ref);snapshot.assetKeys=[...wanted.keys()];
   const blobs=await Promise.all([...wanted].filter(([key])=>!knownAssets.has(key)).map(async([key,entry])=>[key,await entry.data]));
   const db=await localDB();
   await new Promise((ok,no)=>{
@@ -369,20 +366,11 @@ async function restoreProject(){
   const a=db.transaction('assets').objectStore('assets');
   await Promise.all(assetKeys.map(async key=>{
    const blob=await requestResult(a.get(key));if(!blob)throw Error('Falta una imagen guardada.');
-   let im;
-   try{im=await createImageBitmap(blob);}catch(e){
-    const url=URL.createObjectURL(blob);
-    try{im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});}
-    finally{URL.revokeObjectURL(url);}
-   }
+   const im=await openImageBlob(blob);
    registerAsset(im,blob,key);decoded.set(key,im);
   }));
-  for(const key of saveFields)if(doc.fields[key]!==undefined)$(key).value=doc.fields[key];
-  original=decoded.get(doc.original)||null;src=decoded.get(doc.src)||null;finished=decoded.get(doc.finished)||null;upscaleResult=decoded.get(doc.upscale)||null;
-  ({check,bg,sharp,clean,selected}=doc);items=doc.items.map(a=>({...a,img:decoded.get(a.img),preview:decoded.get(a.preview)}));
   knownAssets=new Set(assetKeys);localVersion=doc.version;
-  $('sheet').querySelector('details').open=doc.sheetOpen||!!items.length;
-  refreshSheetSize();listSheet();fit();change();
+  applySnapshot(doc,decoded);
   localStatus('Trabajo recuperado de este navegador.');
   if(src)$('status').textContent='Diseño recuperado. Puedes seguir editando.';
   canSave=true;
@@ -396,5 +384,135 @@ $('projectsave').onclick=()=>{
 };
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')void writeProject();});
 window.addEventListener('pagehide',()=>void writeProject());
+const projectMagic='JIBARODTF1\n';
+const projectLimit=240*1024*1024;
+const projectMime=/^image\/(png|jpeg|webp|avif|gif|heic|heif|bmp)$/;
+let backupURL=null;
+function portableStatus(s){$('backupstatus').textContent=s}
+function openImageBlob(blob){
+ return Promise.resolve().then(()=>createImageBitmap(blob)).catch(()=>{
+  const url=URL.createObjectURL(blob);
+  return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(Error('Una imagen del proyecto está dañada.'));im.src=url;}).finally(()=>URL.revokeObjectURL(url));
+ });
+}
+function projectSnapshot(ref){
+ return {version:id(),fields:Object.fromEntries(saveFields.map(key=>[key,$(key).value])),
+   selected,check,sharp,clean,bg,original:ref(original),src:ref(src),finished:ref(finished),upscale:ref(upscaleResult),
+   sheetOpen:$('sheet').querySelector('details').open,
+   items:items.map(({img,preview,...a})=>({...a,img:ref(img),preview:ref(preview)}))};
+}
+function applySnapshot(doc,decoded){
+ for(const key of saveFields)if(doc.fields[key]!==undefined)$(key).value=doc.fields[key];
+ original=decoded.get(doc.original)||null;src=decoded.get(doc.src)||null;finished=decoded.get(doc.finished)||null;upscaleResult=decoded.get(doc.upscale)||null;
+ ({check,bg,sharp,clean,selected}=doc);items=doc.items.map(a=>({...a,img:decoded.get(a.img),preview:decoded.get(a.preview)}));
+ pick='';sheetHistory.length=0;sd=null;
+ $('sheet').querySelector('details').open=doc.sheetOpen||!!items.length;
+ refreshSheetSize();listSheet();fit();change();draw();
+}
+async function downloadBackup(){
+ if(busy||sheetBusy)return;
+ if(!src&&!items.length){portableStatus('Carga o añade un diseño primero.');return;}
+ if(backupURL){URL.revokeObjectURL(backupURL);backupURL=null;}
+ $('backuplinks').replaceChildren();
+ $('backupmake').disabled=true;portableStatus('Preparando copia editable…');
+ try{
+  const seen=new Map(),sources=[],snap=projectSnapshot(image=>{
+   if(!image)return null;
+   if(!seen.has(image)){const key='art-'+(sources.length+1);seen.set(image,key);sources.push({image,key});}
+   return seen.get(image);
+  });
+  const dims=sheetDims();
+  snap.fields.sw=String(dims[0]);snap.fields.sh=String(dims[1]);snap.fields.hex=snap.fields.fabric;
+  if(!/^\d+(?:\.\d+)?$/.test(snap.fields.inch))snap.fields.inch='23';
+  const chunks=[], assets=[];
+  let total=0;
+  for(const {image,key} of sources){
+   const cached=await assetCache.get(image)?.data;
+   const blob=cached&&projectMime.test(cached.type)?cached:await encodeAsset(image);
+   total+=blob.size;
+   if(total>projectLimit)throw Error('El proyecto es demasiado grande. Guarda una yarda a la vez.');
+   assets.push({key,type:blob.type,size:blob.size});chunks.push(blob);
+  }
+  const manifest=new TextEncoder().encode(JSON.stringify({schema:1,snap,assets}));
+  const header=new Uint8Array(projectMagic.length+4);
+  header.set(new TextEncoder().encode(projectMagic));new DataView(header.buffer).setUint32(projectMagic.length,manifest.length);
+  const when=new Date(), time=new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(when).replace(/[: ]/g,'-');
+  const file=new File([header,manifest,...chunks],'Proyecto-DTF-'+time+'.jibaro',{type:'application/octet-stream'});
+  backupURL=URL.createObjectURL(file);
+  const a=document.createElement('a');a.href=backupURL;a.download=file.name;a.textContent='Descargar proyecto';
+  $('backuplinks').append(a);
+  if(navigator.canShare?.({files:[file]})){
+    const share=document.createElement('button');share.type='button';share.textContent='Guardar en Archivos';
+    share.onclick=()=>navigator.share({files:[file]}).catch(e=>{if(e.name!=='AbortError')portableStatus('Usa Descargar proyecto para guardar la copia.');});
+    $('backuplinks').append(share);
+  }
+  portableStatus('Copia lista. Guarda el archivo .jibaro para abrirlo en cualquier navegador.');
+ }catch(e){portableStatus(e.message||'No se pudo preparar el proyecto.');}
+ finally{$('backupmake').disabled=false;}
+}
+function validateManifest(m){
+ const s=m?.snap,keys=new Set();
+ const invalid=()=>{throw Error('El respaldo no tiene un formato válido.');};
+ if(m?.schema!==1||!Array.isArray(m.assets)||m.assets.length>220||!s?.fields||!Array.isArray(s.items)||s.items.length>100)invalid();
+ for(const a of m.assets){
+  if(!a||!/^art-\d+$/.test(a.key)||keys.has(a.key)||typeof a.type!=='string'||!projectMime.test(a.type)||!Number.isSafeInteger(a.size)||a.size<1)invalid();
+  keys.add(a.key);
+ }
+ const fieldTests={inch:/^\d+(?:\.\d+)?$/,fabric:/^#[0-9a-f]{6}$/i,hex:/^#[0-9a-f]{6}$/i,preset:/^(dtf|canva)$/,mode:/^(none|all|pick)$/,target:/^#[0-9a-f]{6}$/i,amount:/^\d{1,3}$/,split:/^\d+(?:\.\d+)?$/,sw:/^\d+(?:\.\d+)?$/,sh:/^\d+(?:\.\d+)?$/};
+ for(const k of saveFields)if(typeof s.fields[k]!=='string'||!fieldTests[k].test(s.fields[k]))invalid();
+ const rgbOk=c=>Array.isArray(c)&&c.length===3&&c.every(x=>Number.isInteger(x)&&x>=0&&x<=255);
+ const nullableRef=k=>k===null||keys.has(k);
+ if(![s.original,s.src,s.finished,s.upscale].every(nullableRef)||(!s.src&&!s.items.length)||
+   ![s.check,s.sharp,s.clean,s.sheetOpen].every(x=>typeof x==='boolean')||
+   !Number.isInteger(s.selected)||s.selected< -1||s.selected>=s.items.length||(s.bg!==null&&!rgbOk(s.bg)))invalid();
+ for(const a of s.items){
+  if(!a||!keys.has(a.img)||a.preview!=null&&!keys.has(a.preview)||![a.x,a.y,a.w,a.h].every(x=>Number.isFinite(x)&&x>=0&&x<=5000)||a.w<=0||a.h<=0||
+     a.turns!==undefined&&(!Number.isInteger(a.turns)||a.turns<0||a.turns>3)||
+     a.settings&&(!/^(none|all|pick)$/.test(a.settings.mode)||!rgbOk(a.settings.target)||!Number.isFinite(a.settings.amount)||a.settings.amount<0||a.settings.amount>1||(a.settings.bg!==null&&!rgbOk(a.settings.bg)))||
+     a.native&&![a.native.width,a.native.height].every(x=>Number.isInteger(x)&&x>0&&x<=64000))invalid();
+ }
+ return s;
+}
+async function importBackup(file){
+ const min=projectMagic.length+4;
+ if(file.size<min||file.size>projectLimit+262144)throw Error('Este archivo no es un respaldo .jibaro válido o es demasiado grande.');
+ const head=await file.slice(0,min).arrayBuffer();
+ if(new TextDecoder().decode(head.slice(0,projectMagic.length))!==projectMagic)throw Error('Selecciona un archivo de proyecto .jibaro, no una imagen.');
+ const len=new DataView(head).getUint32(projectMagic.length);
+ if(len<2||len>262144||min+len>=file.size)throw Error('El encabezado del proyecto está dañado.');
+ let m;
+ try{m=JSON.parse(await file.slice(min,min+len).text());}catch(e){throw Error('No se pudo leer la lista del proyecto.');}
+ const s=validateManifest(m);
+ let pos=min+len;const decoded=new Map();
+ try{
+  for(const a of m.assets){
+   if(pos+a.size>file.size)throw Error('El archivo quedó incompleto.');
+   const blob=file.slice(pos,pos+a.size,a.type);pos+=a.size;
+   const image=await openImageBlob(blob);
+   if(image.width>16000||image.height>16000||image.width*image.height>50000000){image.close?.();throw Error('Una imagen excede el máximo del editor.');}
+   decoded.set(a.key,image);registerAsset(image,blob);
+  }
+  if(pos!==file.size)throw Error('El respaldo tiene datos que no corresponden al proyecto.');
+  return [s,decoded];
+ }catch(e){for(const v of decoded.values())v.close?.();throw e;}
+}
+$('backupmake').onclick=downloadBackup;
+$('backupopen').onclick=()=>$('backupfile').click();
+$('backupfile').onchange=async()=>{
+ const f=$('backupfile').files[0];$('backupfile').value='';
+ if(!f||busy||sheetBusy)return;
+ if((src||items.length)&&!confirm('¿Abrir el respaldo y reemplazar el trabajo actual? Toca Cancelar si primero quieres descargar una copia.'))return;
+ const controls=[...document.querySelectorAll('button,input,select')].map(e=>[e,e.disabled]);
+ controls.forEach(([e])=>e.disabled=true);busy=true;portableStatus('Abriendo copia editable…');
+ let result;
+ try{result=await importBackup(f);}catch(e){portableStatus(e.message||'No se pudo abrir el respaldo.');}
+ finally{busy=false;controls.forEach(([e,disabled])=>e.disabled=disabled);}
+ if(!result)return;
+ if(backupURL){URL.revokeObjectURL(backupURL);backupURL=null;$('backuplinks').replaceChildren();}
+ applySnapshot(...result);
+ $('status').textContent=src?'Diseño y ajustes recuperados del respaldo.':'Yarda recuperada del respaldo.';
+ portableStatus('Proyecto abierto. Ya puedes seguir editando.');
+};
+
 void restoreProject();
 </script></html>
